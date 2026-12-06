@@ -130,3 +130,6 @@ data
 HANDOFF.md
 
 tmp
+
+# Local crawl cache
+.firecrawl/
