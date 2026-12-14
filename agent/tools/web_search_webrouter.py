@@ -55,6 +55,8 @@ def _build_webrouter_web_search_client():
 
         def _get_router(self) -> Any:
             # One router per process, shared across the threads search_web runs in.
+            if self._router is not None:
+                return self._router
             with self._lock:
                 if self._router is None:
                     self._router = WebRouter(use_environment=False)
