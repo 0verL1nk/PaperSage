@@ -34,7 +34,7 @@ search_web 的提供者链已有多个免 key 或可选的提供者。WebRouter 
 
 - 代码：`agent/tools/web_search_webrouter.py`（新）、`agent/tools/web_search.py`
   （注册）。
-- 依赖：`pyproject.toml` 新增可选 extra `webrouter = ["webrouter>=0.18,<0.19"]`；
+- 依赖：`pyproject.toml` 新增可选 extra `webrouter = ["webrouter>=0.19,<0.20"]`；
   核心依赖不变。
 - 配置：`.env.example` 新增 `AGENT_WEB_WEBROUTER_ENABLED`。
 - 测试：`tests/unit/test_web_search_webrouter.py`（网络无关单测）。
