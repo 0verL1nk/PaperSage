@@ -36,6 +36,7 @@ from .web_search_circuit import (  # noqa: F401
     _ProviderCoolingDownError,
 )
 from .web_search_keenable import _build_keenable_web_search_client
+from .web_search_tinyfish import _build_tinyfish_web_search_client
 from .web_search_youcom import _build_youcom_web_search_client
 
 logger = logging.getLogger(__name__)
@@ -344,6 +345,11 @@ def _ensure_web_search_clients() -> list[tuple[str, Any]]:
         clients.append(("keenable_search", keenable_client))
         logger.info("tool.search_web provider initialized: keenable_search")
 
+    tinyfish_client = _build_tinyfish_web_search_client()
+    if tinyfish_client is not None:
+        clients.append(("tinyfish_search", tinyfish_client))
+        logger.info("tool.search_web provider initialized: tinyfish_search")
+
     wikipedia_client = _build_wikipedia_web_search_client()
     if wikipedia_client is not None:
         clients.append(("wikipedia_api", wikipedia_client))
@@ -396,7 +402,8 @@ def _run_web_search_internal(query: str) -> tuple[str | None, str | None, str | 
                 "Web search is unavailable in current environment. "
                 "Set FIRECRAWL_API_KEY or BRAVE_SEARCH_API_KEY in .env, or configure "
                 "AGENT_SEARXNG_BASE_URLS, or enable AGENT_WEB_YOUCOM_ENABLED=1 or "
-                "AGENT_WEB_KEENABLE_ENABLED=1 or AGENT_WEB_ENABLE_DDG_FALLBACK=1."
+                "AGENT_WEB_KEENABLE_ENABLED=1, AGENT_WEB_TINYFISH_ENABLED=1 or "
+                "AGENT_WEB_ENABLE_DDG_FALLBACK=1."
             ),
         )
     errors: list[str] = []
