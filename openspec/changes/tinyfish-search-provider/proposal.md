@@ -13,7 +13,7 @@ TinyFish 的 TinySearch 是面向 agent 的网页搜索 API（需 API key）。�
     `AGENT_TINYFISH_SEARCH_URL` 可覆盖端点。
   - 接口无条数参数，单页结果由 `_format_web_results` 按 `DEFAULT_WEB_MAX_RESULTS`
     截断；不传地区与语言，结果为接口默认的美国 / 英文。
-  - 查询截到接口上限 2000 字符；只保留 http(s) 链接。
+  - 只保留 http(s) 链接。
   - 请求携带固定的 `X-TF-Client-Name: PaperSage`（不含用户数据），供 TinyFish
     区分来自 PaperSage 的流量。
   - 含请求头无法承载字符的 key 不启用提供者，避免 httpx 把整串 key 写进异常。

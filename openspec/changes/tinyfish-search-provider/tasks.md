@@ -1,7 +1,7 @@
 ## 1. 实现
 
 - [x] 1.1 提供者模块 `agent/tools/web_search_tinyfish.py`：GET 端点，映射 title/url/snippet，
-  携带 X-API-Key 与 X-TF-Client-Name，查询截到 2000 字符，只保留 http(s) 链接
+  携带 X-API-Key 与 X-TF-Client-Name，只保留 http(s) 链接
 - [x] 1.2 链路注册：`keenable_search` 之后、`wikipedia_api` 之前，默认关闭
 - [x] 1.3 配置：`.env.example` 新增 `AGENT_WEB_TINYFISH_ENABLED` / `TINYFISH_API_KEY`；
   `AGENT_TINYFISH_SEARCH_URL` 端点覆盖

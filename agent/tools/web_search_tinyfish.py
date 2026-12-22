@@ -18,7 +18,6 @@ logger = logging.getLogger(__name__)
 
 TINYFISH_SEARCH_URL = "https://api.search.tinyfish.ai"
 TINYFISH_CLIENT_NAME = "PaperSage"
-TINYFISH_MAX_QUERY_CHARS = 2000
 # httpx echoes a header value it refuses (CR/LF, NUL) inside the exception
 # text, so a key that could not be sent is never kept.
 _VALID_KEY = re.compile(r"[!-~]+")
@@ -44,7 +43,7 @@ def _normalize_tinyfish_items(payload: Any) -> list[dict[str, str]]:
     return normalized
 
 
-def _build_tinyfish_web_search_client():
+def _build_tinyfish_web_search_client() -> Any:
     """TinyFish TinySearch provider.
 
     Opt-in only: enable with AGENT_WEB_TINYFISH_ENABLED=1 and set
@@ -78,7 +77,7 @@ def _build_tinyfish_web_search_client():
             }
             response = httpx.get(
                 self.search_url,
-                params={"query": query[:TINYFISH_MAX_QUERY_CHARS]},
+                params={"query": query},
                 headers=headers,
                 timeout=DEFAULT_WEB_TIMEOUT_SECONDS,
             )

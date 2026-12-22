@@ -80,21 +80,6 @@ def test_tinyfish_run_sends_get_request_and_maps_results(monkeypatch):
     assert "Self-reflective retrieval-augmented generation." in output
 
 
-def test_tinyfish_run_cuts_query_to_api_limit(monkeypatch):
-    captured: dict[str, Any] = {}
-
-    def fake_get(url, params=None, headers=None, timeout=None):
-        captured["params"] = params
-        return _json_response({"results": WEB_ITEMS})
-
-    monkeypatch.setattr(web_search_tinyfish.httpx, "get", fake_get)
-    client = _build_client(monkeypatch)
-
-    client.run("x" * 2500)
-
-    assert len(captured["params"]["query"]) == 2000
-
-
 def test_tinyfish_run_drops_items_without_http_url(monkeypatch):
     items = [
         {"title": "No url"},

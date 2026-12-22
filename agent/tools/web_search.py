@@ -402,7 +402,7 @@ def _run_web_search_internal(query: str) -> tuple[str | None, str | None, str | 
                 "Web search is unavailable in current environment. "
                 "Set FIRECRAWL_API_KEY or BRAVE_SEARCH_API_KEY in .env, or configure "
                 "AGENT_SEARXNG_BASE_URLS, or enable AGENT_WEB_YOUCOM_ENABLED=1 or "
-                "AGENT_WEB_KEENABLE_ENABLED=1, AGENT_WEB_TINYFISH_ENABLED=1 or "
+                "AGENT_WEB_KEENABLE_ENABLED=1 or AGENT_WEB_TINYFISH_ENABLED=1 or "
                 "AGENT_WEB_ENABLE_DDG_FALLBACK=1."
             ),
         )
